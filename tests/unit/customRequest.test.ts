@@ -69,7 +69,7 @@ describe('custom request validation and email', () => {
   });
 
   it('sends request details only to the configured owner address', async () => {
-    expect(CUSTOM_REQUEST_TO).toBe('jbolanosdiaz@gmail.com');
+    expect(CUSTOM_REQUEST_TO).toBe('info@sscc-labels.com');
     const requests: Array<{ input: RequestInfo | URL; init?: RequestInit }> = [];
     const fetchImplementation: typeof fetch = async (input, init) => {
       requests.push({ input, init });
@@ -95,7 +95,7 @@ describe('custom request validation and email', () => {
     });
     expect(JSON.parse(String(requests[0]?.init?.body))).toMatchObject({
       from: 'SSCC Labels <noreply@example.com>',
-      to: ['jbolanosdiaz@gmail.com'],
+      to: ['info@sscc-labels.com'],
       reply_to: 'taylor@example.com',
       subject: 'New tailored project inquiry',
       tags: [
@@ -201,7 +201,7 @@ describe('public request processing', () => {
     expect(sendEmail).not.toHaveBeenCalled();
   });
 
-  it('preserves form values and provides an email fallback when delivery fails', async () => {
+  it('preserves form values and provides retry guidance when delivery fails', async () => {
     const sendEmail = vi.fn().mockRejectedValue(new Error('provider unavailable'));
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
@@ -216,7 +216,7 @@ describe('public request processing', () => {
       if (result.status !== 503) throw new Error('Expected email delivery to fail.');
       expect(result.data).toMatchObject({
         values: { email: validRequest.email },
-        message: expect.stringContaining('email jbolanosdiaz@gmail.com')
+        message: expect.stringContaining('please try again')
       });
     } finally {
       errorSpy.mockRestore();

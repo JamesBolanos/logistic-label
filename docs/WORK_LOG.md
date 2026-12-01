@@ -1,5 +1,12 @@
 # AI Work Log
 
+## 2026-11-30 — `CONTACT-001` — Route public contact through the form and business address
+
+- Result: switched the Resend request recipient to `info@sscc-labels.com`; removed the guide's "Contact me directly" mailto fallback, the `guide_email_fallback` analytics placement, and direct-email copy from the server and client delivery-failure messages; switched the privacy contact to `info@sscc-labels.com`; removed orphaned "Prefer email?" catalog keys in EN/ES. The pending Spanish home-page copy and home-page list-style refinements ride along in the same uncommitted change, per developer request.
+- Decisions: no personal email on public pages; the request form is the only public request path; delivery-failure guidance is retry-only; the privacy notice keeps a business contact address. Historical log entries keep the old address as recorded history. The release note flips to `published` in a follow-up PR; PR #76 merged with the note still draft.
+- Validation: `npm run quality` passes (format, lint, Svelte/TypeScript checks, 28 unit-test files / 220 tests, database check, Vercel build); focused guide Playwright check passes 1/1, including the no-mailto assertion and network-failure input retention. No live request email was sent.
+- Status: merged to staging as PR #76 (`95ef556`) on 2026-11-30; developer tested on staging. The release-note `published` flip and these status updates follow in a second staging PR; production promotion pending. The developer confirmed `info@sscc-labels.com` already forwards to the owner's existing mailbox, with direct receiving planned later; the Resend sender (`AUTH_EMAIL_FROM`) is unchanged.
+
 ## 2026-11-12 — `LOCALIZATION-001` — Continue Spanish localization implementation
 
 - Result: translated auth, dashboard, labels, settings, products, printer, history, admin statistics, updates, print bridge, guide chrome, and major components (forms, preview, saved products, onboarding, account preferences, captcha, data export, whats-new); wired all to Paraglide catalogs; added locale-aware label type names; quality passes (format, lint, svelte-check, tsc, 220 unit tests, db:check, build).

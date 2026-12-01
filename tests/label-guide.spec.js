@@ -106,10 +106,7 @@ test('public guide explains and links all supported labels', async ({ page }) =>
   ).toBeVisible();
   await expect(requestForm.getByLabel('Email address')).toHaveAttribute('required', '');
   await expect(requestForm.getByLabel(/What are you trying to do/)).toBeVisible();
-  await expect(requestForm.getByRole('link', { name: 'Contact me directly' })).toHaveAttribute(
-    'href',
-    'mailto:jbolanosdiaz@gmail.com'
-  );
+  await expect(requestForm.locator('a[href^="mailto:"]')).toHaveCount(0);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/guide#custom-request');

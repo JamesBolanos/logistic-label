@@ -18,6 +18,22 @@ export interface ReleaseUpdate {
 
 export const releaseUpdates: readonly ReleaseUpdate[] = [
   {
+    id: '2026-11-30-contact-request-form',
+    publishedAt: '2026-11-30',
+    category: 'improvement',
+    status: 'published',
+    title: 'One clear way to get in touch',
+    benefit:
+      'Suggestions and tailored-project requests now go through the public request form, delivered to the SSCC Labels team address. Privacy questions use the same business contact.',
+    featureKey: 'contact_request_form',
+    href: '/guide#custom-request',
+    linkLabel: 'Open the request form',
+    titleEs: 'Una forma clara de contactar',
+    benefitEs:
+      'Las sugerencias y consultas de proyectos a medida ahora se envían solo mediante el formulario público de solicitudes, que llega a la dirección del equipo de SSCC Labels. Las consultas de privacidad usan el mismo contacto comercial.',
+    linkLabelEs: 'Abrir el formulario de solicitudes'
+  },
+  {
     id: '2026-11-11-authenticated-tailored-request',
     publishedAt: '2026-11-11',
     category: 'improvement',

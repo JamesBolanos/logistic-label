@@ -1,6 +1,6 @@
 # Product Kanban
 
-Last reviewed: 2026-11-12 (America/Managua)
+Last reviewed: 2026-11-30 (America/Managua)
 
 This is the only current source for work status and priority. Detailed requirements remain in the linked plans and runbooks, but their checklists do not determine what is active.
 
@@ -29,6 +29,15 @@ Product goal: maintain a useful free GS1 logistic-label tool that helps users co
 
 ## Review
 
+### `CONTACT-001` — Replace the personal contact email with the business request path
+
+- Need: public pages expose the owner's personal Gmail address, and a direct-email fallback bypasses the request form.
+- Outcome: form submissions deliver through Resend to `info@sscc-labels.com`; the guide's "Contact me directly" link, its `guide_email_fallback` analytics placement, and direct-email fallback copy in delivery-failure messages are removed; the privacy contact becomes `info@sscc-labels.com`. Includes the pending Spanish home-page copy and home-page list-style refinements from the localization review, per developer request.
+- Acceptance: no personal email remains in source, message catalogs, or tests; unit tests cover the new recipient and retry-only failure guidance; guide browser coverage asserts the request form has no mailto link; `npm run quality` passes; the release note is published with the release.
+- Evidence: `npm run quality` passes (28 unit-test files, 220 tests, Svelte/TypeScript checks, database check, Vercel build); focused guide Playwright check passes 1/1. No live request email was sent.
+- Dependencies: receiving at `info@sscc-labels.com` is handled by forwarding to the owner's existing mailbox (developer-confirmed 2026-11-30); direct receiving with forwarding is a later owner task. The Resend sender remains `AUTH_EMAIL_FROM`.
+- Status: merged to staging as PR #76 (`95ef556`) and developer-tested on 2026-11-30. A follow-up staging PR publishes the release note; production promotion pending.
+
 ### `FEEDBACK-003` — Link the generator's tailored scenario to the request form
 
 - Need: signed-in users encounter the customer-specific implementation scenario in the generator but have no direct path to the tailored-request form and must re-enter their contact details.
@@ -45,8 +54,8 @@ Product goal: maintain a useful free GS1 logistic-label tool that helps users co
 
 - Need: customer-specific requirements appear unavailable, and the general contact links do not help visitors explain what they need.
 - Outcome: distinguish the three free workflows from tailored work and provide separate public request paths for product suggestions and tailored-project inquiries.
-- Acceptance: a public form validates and emails requests to `jbolanosdiaz@gmail.com` through the existing Resend integration; visitors receive clear success and retry feedback; spam protection and privacy disclosures are in place; analytics records successful submissions using controlled categories only; no inquiry content is persisted by the application; a draft release note is prepared for release; the screenshot showcase remains out of scope.
-- Decisions: email-only delivery to `jbolanosdiaz@gmail.com`; no private in-app inbox, database storage, or screenshot showcase.
+- Acceptance: a public form validates and emails requests to `info@sscc-labels.com` through the existing Resend integration; visitors receive clear success and retry feedback; spam protection and privacy disclosures are in place; analytics records successful submissions using controlled categories only; no inquiry content is persisted by the application; a draft release note is prepared for release; the screenshot showcase remains out of scope.
+- Decisions: email-only delivery to `info@sscc-labels.com` (recipient updated by `CONTACT-001`); no private in-app inbox, database storage, or screenshot showcase.
 - Evidence: focused unit tests, request-event privacy tests, public guide browser checks including network-failure input retention and 390 px overflow, and `npm run quality` pass.
 - Status: Staging flow tested; awaiting production promotion, with no pending implementation; release note remains a draft.
 - Source: [Tailored request requirements](./FEEDBACK_REQUESTS.md).

@@ -629,25 +629,13 @@
         />
       </div>
 
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <button
-          type="submit"
-          disabled={submitting}
-          class="inline-flex items-center justify-center rounded-md bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {submitting ? m.guide_request_sending() : m.guide_request_send()}
-        </button>
-        <p class="text-sm text-muted-foreground">
-          {m.guide_prefer_email()}
-          <a
-            href="mailto:jbolanosdiaz@gmail.com"
-            onclick={() =>
-              trackProductEvent('custom_contact_clicked', { placement: 'guide_email_fallback' })}
-            class="font-medium text-blue-700 underline dark:text-blue-300"
-            >{m.guide_contact_directly()}</a
-          >.
-        </p>
-      </div>
+      <button
+        type="submit"
+        disabled={submitting}
+        class="inline-flex items-center justify-center rounded-md bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {submitting ? m.guide_request_sending() : m.guide_request_send()}
+      </button>
     </form>
   </section>
 </div>
