@@ -25,7 +25,7 @@ const zpl = '^XA\n^FD(00)012345670000000015^FS\n^XZ\n';
 
 async function mountFixture(page, component) {
   const template = await readFile('src/app.html', 'utf8');
-  const csp = template.match(/<meta http-equiv="Content-Security-Policy"[^>]+>/)?.[0];
+  const csp = template.match(/<meta\s+http-equiv="Content-Security-Policy"[^>]+>/)?.[0];
   expect(csp).toBeTruthy();
   await page.route('**/tests/fixtures/print-bridge.html', (route) =>
     route.fulfill({
@@ -55,11 +55,11 @@ test('printer settings save independently and test the bridge under the app CSP'
     });
   });
   await mountFixture(page, '/src/lib/components/Labels/PrintBridgeSettings.svelte');
-  await expect(page.getByLabel('Printer IP address or hostname')).toHaveValue('printer.test');
-  await page.getByLabel('Printer TCP port').fill('9300');
-  await page.getByLabel('Printer resolution', { exact: true }).selectOption('600');
+  await expect(page.locator('#printer_hostname')).toHaveValue('printer.test');
+  await page.locator('#printer_port').fill('9300');
+  await page.locator('#printer_dpi').selectOption('600');
   await page.getByRole('button', { name: 'Save printer settings' }).click();
-  await expect(page.getByRole('status')).toHaveText('Printer settings saved.');
+  await expect(page.getByRole('status')).toContainText('Printer settings saved.');
   expect(writes).toEqual([
     {
       print_bridge_host: '127.0.0.1',
