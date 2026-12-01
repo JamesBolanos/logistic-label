@@ -17,17 +17,17 @@ Visitors can tell the difference between the free generator and tailored work, i
    - Discussing a tailored project for a specific business requirement.
 4. Provide a short public form that requires a reply email address and a concise description, with optional name, company, and request topic fields.
 5. Validate submissions on the server, limit abuse, and provide clear success, validation, and delivery-failure feedback. Preserve entered values on recoverable failures.
-6. Deliver request details by email only to `jbolanosdiaz@gmail.com`, using the existing Resend integration. Do not add a database inbox or store inquiry content in the application.
+6. Deliver request details by email only to `info@sscc-labels.com`, using the existing Resend integration. Do not add a database inbox or store inquiry content in the application.
 7. Record successful email submissions separately from contact-action clicks. Analytics may contain only the controlled request category; never include email addresses, names, company names, or free text.
 8. Explain in the privacy notice that request details and reply addresses are sent to the transactional email provider, are not stored by the application, and may be retained by the email provider. Explain that source IP is used transiently for abuse prevention.
-9. Keep a direct email fallback available if the form cannot be used.
+9. Do not expose a personal or direct email address on public pages. If delivery fails, keep the entered values and offer retry guidance; the form is the only public request path. The privacy notice lists `info@sscc-labels.com` for privacy questions.
 
 ## Acceptance criteria
 
 - Visitors can identify the three free workflows and the separate tailored-project path.
 - Visitors can submit either a public-tool suggestion or a tailored-project inquiry without signing in.
 - Invalid submissions are rejected with actionable feedback; successful submissions confirm the email provider accepted the message.
-- Delivery failures are reported without losing the submitted values, and the page offers a direct email fallback.
+- Delivery failures are reported without losing the submitted values, and the page offers retry guidance without exposing a direct email address.
 - Spam protection includes a honeypot and server-side request throttling.
 - Request data is sent only to the selected recipient through the existing email provider and is not written to the application database or logs.
 - Analytics records a successful submission with a controlled request category only; contact clicks remain a separate event.
@@ -53,6 +53,6 @@ Visitors can tell the difference between the free generator and tailored work, i
 ## Decisions
 
 - Delivery: email only; the app does not maintain a private inbox or save request records.
-- Recipient: `jbolanosdiaz@gmail.com`.
+- Recipient: `info@sscc-labels.com` (changed from the owner's personal Gmail on 2026-11-30; the public direct-email fallback was removed at the same time).
 - Email service: reuse the existing Resend integration and sender configuration.
 - Visual showcase: deferred until the owner gathers materials and confirms sharing permissions.

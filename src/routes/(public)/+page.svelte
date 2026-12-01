@@ -253,14 +253,14 @@
       <p class="mt-4">
         {m.home_solution_for_companies()}
       </p>
-      <ul class="mt-2">
+      <ul class="mt-2 list-disc pl-5 space-y-1">
         <li>{m.home_solution_size()}</li>
         <li>{m.home_solution_printers()}</li>
         <li>{m.home_solution_fields()}</li>
         <li>{m.home_solution_workflows()}</li>
       </ul>
       <p class="mt-4">{m.home_generator_heading()}</p>
-      <ul class="mt-2">
+      <ul class="mt-2 list-disc pl-5 space-y-1">
         <li>{m.home_generator_sscc()}</li>
         <li>{m.home_generator_homogeneous()}</li>
         <li>{m.home_generator_basic()}</li>

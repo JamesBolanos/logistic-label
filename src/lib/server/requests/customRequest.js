@@ -66,7 +66,7 @@ export async function processCustomRequest({
       status: 503,
       data: {
         message:
-          'Your request could not be sent right now. Your details are still here; please try again or email jbolanosdiaz@gmail.com.',
+          'Your request could not be sent right now. Your details are still here; please try again.',
         values
       }
     };

@@ -126,7 +126,7 @@
       <p class="mt-1 text-sm text-subtle-foreground">
         <a
           class="font-medium text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-400"
-          href="mailto:jbolanosdiaz@gmail.com"
+          href="mailto:info@sscc-labels.com"
         >
           Contact privacy support
         </a>
