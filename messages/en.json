@@ -645,7 +645,7 @@
   "guide_request_label_format": "Label size or format",
   "guide_request_printer": "Printer workflow",
   "guide_request_integration": "Data or system integration",
-  "guide_request_error": "We could not confirm your request was sent. Please try again or contact me directly.",
+  "guide_request_error": "We could not confirm your request was sent. Your details are still here; please try again.",
   "guide_request_suggest": "Suggest an improvement",
   "guide_request_suggest_desc": "Share an idea for the free generator or its public guide.",
   "guide_request_discuss": "Discuss a tailored project",
@@ -665,10 +665,7 @@
   "guide_request_leave_empty": "Leave this field empty",
   "guide_request_sending": "Sending…",
   "guide_request_send": "Send request",
-  "guide_request_prefer_email": "Prefer email?",
   "guide_request_submit_success": "Your request was sent. Thanks for getting in touch; I will review it and reply to your email.",
-  "guide_prefer_email": "Prefer email?",
-  "guide_contact_directly": "Contact me directly",
   "guide_baseline_rules": "These layouts apply the supported baseline rules in this generator. Confirm your trading partner’s current requirements and physically verify printed barcode quality before operational use.",
   "guide_important_notes": "Important Notes"
 }

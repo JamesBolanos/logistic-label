@@ -89,7 +89,7 @@ describe('analytics event contract', () => {
       sanitizeAnalyticsParameters('custom_contact_clicked', {
         placement: 'guide_email_fallback'
       })
-    ).toEqual({ placement: 'guide_email_fallback' });
+    ).toEqual({});
     expect(
       sanitizeAnalyticsParameters('custom_contact_clicked', { placement: 'label_generator' })
     ).toEqual({ placement: 'label_generator' });

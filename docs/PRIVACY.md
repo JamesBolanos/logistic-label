@@ -65,4 +65,4 @@ We may update this privacy statement from time to time. Changes will be communic
 
 If you have any questions or concerns about this privacy statement or your data, please contact:
 
-**Privacy support:** jbolanosdiaz@gmail.com
+**Privacy support:** info@sscc-labels.com

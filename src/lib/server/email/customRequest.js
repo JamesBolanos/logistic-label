@@ -1,7 +1,7 @@
 import { AUTH_EMAIL_FROM, RESEND_API_KEY } from '$app/env/private';
 
 const RESEND_EMAILS_URL = 'https://api.resend.com/emails';
-export const CUSTOM_REQUEST_TO = 'jbolanosdiaz@gmail.com';
+export const CUSTOM_REQUEST_TO = 'info@sscc-labels.com';
 
 const REQUEST_TYPE_LABELS = {
   improvement: 'Public tool suggestion',
