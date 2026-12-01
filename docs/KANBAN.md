@@ -29,15 +29,6 @@ Product goal: maintain a useful free GS1 logistic-label tool that helps users co
 
 ## Review
 
-### `CONTACT-001` — Replace the personal contact email with the business request path
-
-- Need: public pages expose the owner's personal Gmail address, and a direct-email fallback bypasses the request form.
-- Outcome: form submissions deliver through Resend to `info@sscc-labels.com`; the guide's "Contact me directly" link, its `guide_email_fallback` analytics placement, and direct-email fallback copy in delivery-failure messages are removed; the privacy contact becomes `info@sscc-labels.com`. Includes the pending Spanish home-page copy and home-page list-style refinements from the localization review, per developer request.
-- Acceptance: no personal email remains in source, message catalogs, or tests; unit tests cover the new recipient and retry-only failure guidance; guide browser coverage asserts the request form has no mailto link; `npm run quality` passes; the release note is published with the release.
-- Evidence: `npm run quality` passes (28 unit-test files, 220 tests, Svelte/TypeScript checks, database check, Vercel build); focused guide Playwright check passes 1/1. No live request email was sent.
-- Dependencies: receiving at `info@sscc-labels.com` is handled by forwarding to the owner's existing mailbox (developer-confirmed 2026-11-30); direct receiving with forwarding is a later owner task. The Resend sender remains `AUTH_EMAIL_FROM`.
-- Status: merged to staging as PR #76 (`95ef556`) and developer-tested on 2026-11-30. A follow-up staging PR publishes the release note; production promotion pending.
-
 ### `FEEDBACK-003` — Link the generator's tailored scenario to the request form
 
 - Need: signed-in users encounter the customer-specific implementation scenario in the generator but have no direct path to the tailored-request form and must re-enter their contact details.
@@ -132,6 +123,13 @@ Items are ordered. Start only the first item unless new evidence changes priorit
 | `AUTH-001`      | Apple OAuth and email verification                                           | No demonstrated user need yet                       | Repeated user/customer need or contractual requirement        |
 
 ## Accomplished
+
+### `CONTACT-001` — Replace the personal contact email with the business request path
+
+- Outcome: form submissions deliver through Resend to `info@sscc-labels.com`; the guide's "Contact me directly" link, its `guide_email_fallback` analytics placement, and direct-email fallback copy in delivery-failure messages are removed; the privacy contact is `info@sscc-labels.com`. Bundled the pending Spanish home-page copy and list-style refinements; What's New entry published in EN/ES.
+- Acceptance evidence: `npm run quality` passes (28 unit-test files, 220 tests, Svelte/TypeScript checks, database check, Vercel build); focused guide Playwright check passes 1/1 including the no-mailto assertion; no personal email remains in source, message catalogs, or tests.
+- Release evidence: staging PRs #76 (`95ef556`) and #77 (`7a3d2cf`) merged 2026-11-30 with developer staging testing; promoted to `master` in PR #78 (`5b1168e`) on 2026-11-30 and production release confirmed by the developer.
+- Decisions: no personal email on public pages; the request form is the only public request path; retry-only failure guidance. Receiving at `info@sscc-labels.com` uses forwarding to the owner's existing mailbox; direct receiving is a later owner task. The Resend sender remains `AUTH_EMAIL_FROM`.
 
 ### `UX-004` — Reduce first-use friction
 
