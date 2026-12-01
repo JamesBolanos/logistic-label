@@ -21,7 +21,7 @@ export const releaseUpdates: readonly ReleaseUpdate[] = [
     id: '2026-11-30-contact-request-form',
     publishedAt: '2026-11-30',
     category: 'improvement',
-    status: 'draft',
+    status: 'published',
     title: 'One clear way to get in touch',
     benefit:
       'Suggestions and tailored-project requests now go through the public request form, delivered to the SSCC Labels team address. Privacy questions use the same business contact.',
