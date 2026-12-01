@@ -33,10 +33,10 @@ Product goal: maintain a useful free GS1 logistic-label tool that helps users co
 
 - Need: public pages expose the owner's personal Gmail address, and a direct-email fallback bypasses the request form.
 - Outcome: form submissions deliver through Resend to `info@sscc-labels.com`; the guide's "Contact me directly" link, its `guide_email_fallback` analytics placement, and direct-email fallback copy in delivery-failure messages are removed; the privacy contact becomes `info@sscc-labels.com`. Includes the pending Spanish home-page copy and home-page list-style refinements from the localization review, per developer request.
-- Acceptance: no personal email remains in source, message catalogs, or tests; unit tests cover the new recipient and retry-only failure guidance; guide browser coverage asserts the request form has no mailto link; `npm run quality` passes; a draft release note is prepared.
+- Acceptance: no personal email remains in source, message catalogs, or tests; unit tests cover the new recipient and retry-only failure guidance; guide browser coverage asserts the request form has no mailto link; `npm run quality` passes; the release note is published with the release.
 - Evidence: `npm run quality` passes (28 unit-test files, 220 tests, Svelte/TypeScript checks, database check, Vercel build); focused guide Playwright check passes 1/1. No live request email was sent.
 - Dependencies: receiving at `info@sscc-labels.com` is handled by forwarding to the owner's existing mailbox (developer-confirmed 2026-11-30); direct receiving with forwarding is a later owner task. The Resend sender remains `AUTH_EMAIL_FROM`.
-- Status: Ready for developer review; changes are uncommitted on `feature/localization-and-ui-refactor` with the bundled Spanish copy/list-style refinements. No staging or production release yet.
+- Status: merged to staging as PR #76 (`95ef556`) and developer-tested on 2026-11-30. A follow-up staging PR publishes the release note; production promotion pending.
 
 ### `FEEDBACK-003` — Link the generator's tailored scenario to the request form
 
