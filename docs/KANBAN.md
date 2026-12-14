@@ -18,14 +18,13 @@ Product goal: maintain a useful free GS1 logistic-label tool that helps users co
 
 ## Work in Progress
 
-### `LOCALIZATION-001` — Add Spanish localization
+### `OPS-002` — Serve fixed guide samples without function invocations
 
-- Need: Spanish-speaking users need to understand and use the app, including generating labels whose human-readable content is in Spanish.
-- Outcome: keep English as the default and add Spanish across the application with an EN/ES switch in the top-right navigation, language-aware URLs, and in-app translations.
-- Acceptance: Paraglide.js is integrated with SvelteKit for English and Spanish; unprefixed requests resolve the saved language choice before `Accept-Language` (including regional `es-*` tags) and redirect to `/es/` when Spanish is selected; only the EN/ES switch updates the long-lived first-party preference cookie; the switch preserves equivalent routes or falls back to the Spanish home; translations are bundled in-app; document language, localized SEO, and generated emails use the appropriate language, with emails following the initiating page/form; saved labels retain their creation language and rendering/template version so reprints preserve the same visible wording/layout, user values, and barcode/GS1 data regardless of current app language (file bytes need not match); legacy labels default to English; PDF/ZPL accents, fonts, and layout are verified; tests cover localization and regression behavior.
-- Scope: English and neutral Latin American Spanish across public, authentication, and signed-in application experiences, including all app-generated emails and PDF/ZPL label wording. Only the language switch updates the remembered preference; `/es/` is a temporary Spanish override and English remains unprefixed. Persist label locale and preserve versioned rendering for faithful reprints; existing labels without locale remain English. Reprints preserve visible label and barcode/data content, not necessarily file bytes. Translate emails using the initiating page/form language. The product owner reviews Spanish translations before release. Translate product-authored content, not user-provided shipment/company/product values or GS1 data; use in-app message catalogs.
-- Tools: Paraglide.js SvelteKit integration (`npx sv add paraglide="languageTags:en,es"`); existing SvelteKit hooks/routing, `Intl` locale formatting, Vitest, and Playwright; focused PDF/ZPL text, accent/font, and representative-layout checks. No external runtime translation or geolocation service is planned.
-- Status: In progress; implementing locale routing/preferences and the shared message foundation first. Requirements: [Localization](./LOCALIZATION.md).
+- Need: the guide generates fixed example PDFs on request, and their responses miss the Vercel CDN cache.
+- Outcome: generate the same public sample PDFs at build time and serve them as static assets without changing personalized responses.
+- Acceptance: all three existing sample URLs serve the same PDF contents with same-origin framing and security headers; the Vercel build contains static PDFs rather than a sample-rendering function; capture an approximately 30-minute privacy-safe production CPU and request baseline.
+- Dependencies: the existing sample data and production label renderer; no deployment or database migration.
+- Status: Implementation complete; capturing the production baseline before review. Prioritized by the developer ahead of localization.
 
 ## Review
 
@@ -49,6 +48,15 @@ Product goal: maintain a useful free GS1 logistic-label tool that helps users co
 - Source: [Authenticated tailored-request shortcut](./FEEDBACK_003_AUTHENTICATED_TAILORED_REQUEST.md).
 
 ## Ready
+
+### `LOCALIZATION-001` — Add Spanish localization
+
+- Need: Spanish-speaking users need to understand and use the app, including generating labels whose human-readable content is in Spanish.
+- Outcome: keep English as the default and add Spanish across the application with an EN/ES switch in the top-right navigation, language-aware URLs, and in-app translations.
+- Acceptance: Paraglide.js is integrated with SvelteKit for English and Spanish; unprefixed requests resolve the saved language choice before `Accept-Language` (including regional `es-*` tags) and redirect to `/es/` when Spanish is selected; only the EN/ES switch updates the long-lived first-party preference cookie; the switch preserves equivalent routes or falls back to the Spanish home; translations are bundled in-app; document language, localized SEO, and generated emails use the appropriate language, with emails following the initiating page/form; saved labels retain their creation language and rendering/template version so reprints preserve the same visible wording/layout, user values, and barcode/GS1 data regardless of current app language (file bytes need not match); legacy labels default to English; PDF/ZPL accents, fonts, and layout are verified; tests cover localization and regression behavior.
+- Scope: English and neutral Latin American Spanish across public, authentication, and signed-in application experiences, including all app-generated emails and PDF/ZPL label wording. Only the language switch updates the remembered preference; `/es/` is a temporary Spanish override and English remains unprefixed. Persist label locale and preserve versioned rendering for faithful reprints; existing labels without locale remain English. Reprints preserve visible label and barcode/data content, not necessarily file bytes. Translate emails using the initiating page/form language. The product owner reviews Spanish translations before release. Translate product-authored content, not user-provided shipment/company/product values or GS1 data; use in-app message catalogs.
+- Tools: Paraglide.js SvelteKit integration (`npx sv add paraglide="languageTags:en,es"`); existing SvelteKit hooks/routing, `Intl` locale formatting, Vitest, and Playwright; focused PDF/ZPL text, accent/font, and representative-layout checks. No external runtime translation or geolocation service is planned.
+- Status: Paused in Ready while `OPS-002` is prioritized; the existing localization implementation and release remain pending. Requirements: [Localization](./LOCALIZATION.md).
 
 ### `FEEDBACK-001` — Make tailored requests clear and actionable
 

@@ -44,6 +44,13 @@ const samples = {
   }
 };
 
+export const prerender = true;
+
+/** @type {import('./$types').EntryGenerator} */
+export function entries() {
+  return Object.keys(samples).map((sample) => ({ sample }));
+}
+
 /** @type {import('./$types').RequestHandler} */
 export async function GET({ params }) {
   const sample = Object.hasOwn(samples, params.sample) ? samples[params.sample] : null;

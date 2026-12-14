@@ -1,5 +1,11 @@
 # AI Work Log
 
+## 2026-12-14 — `OPS-002` — Prerender fixed guide PDFs
+
+- Result: prerender the three existing guide samples using the production PDF renderer; configure Vercel static-response headers to preserve same-origin framing and the existing download names.
+- Validation: `npm run build`, `npm run check`, targeted ESLint and Prettier checks pass; build output contains all three PDFs and no sample-rendering function. Tests and `npm run quality` were not run per developer preference.
+- Status: implementation complete; a privacy-safe production traffic baseline is in progress. Deployment and verification of live Vercel response headers and CPU impact remain pending.
+
 ## 2026-11-30 — `CONTACT-001` — Route public contact through the form and business address
 
 - Result: switched the Resend request recipient to `info@sscc-labels.com`; removed the guide's "Contact me directly" mailto fallback, the `guide_email_fallback` analytics placement, and direct-email copy from the server and client delivery-failure messages; switched the privacy contact to `info@sscc-labels.com`; removed orphaned "Prefer email?" catalog keys in EN/ES. The pending Spanish home-page copy and home-page list-style refinements ride along in the same uncommitted change, per developer request.

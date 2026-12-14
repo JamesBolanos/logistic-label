@@ -6,5 +6,35 @@
       "master": true,
       "staging": true
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/guide/samples/:sample.pdf",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer-when-downgrade" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/guide/samples/transport.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "inline; filename=\"sscc-label-transport.pdf\"" }
+      ]
+    },
+    {
+      "source": "/guide/samples/contents.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "inline; filename=\"sscc-label-contents.pdf\"" }
+      ]
+    },
+    {
+      "source": "/guide/samples/basic.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "inline; filename=\"sscc-label-basic.pdf\"" }
+      ]
+    }
+  ]
 }
